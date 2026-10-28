@@ -1259,11 +1259,7 @@ a.bk-card {
         border-radius: 3px;
     }
 
-@media (max-width: 560px) {
-    .bk-mapa iframe {
-        height: 280px;
-    }
-}
+
 
 @media (max-width: 760px) {
     .container {
@@ -1285,6 +1281,21 @@ a.bk-card {
     .ab-why {
         margin-top: 50px;
     }
+
+    .bk-mapa {
+        background: transparent;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+        margin-left: -16px;
+        margin-right: -16px;
+        width: calc(100% + 32px);
+    }
+
+        .bk-mapa iframe {
+            height: 420px;
+            border-radius: 0;
+        }
 }
 
 /* ===== Modal do Instagram ===== */
