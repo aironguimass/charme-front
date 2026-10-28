@@ -1292,7 +1292,7 @@ a.bk-card {
 }
 /* ===== Ajustes finais mobile (pedido consolidado) ===== */
 
-html, body {
+body {
     overflow-x: hidden;
 }
 
@@ -1428,5 +1428,336 @@ html, body {
         background-position: center;
         background-repeat: no-repeat;
         padding-top: 56vw;
+    }
+}
+/* ===== MOBILE: menu lateral, hero com foto inteira, botões ===== */
+.hero-img {
+    display: none;
+}
+
+.nav-overlay {
+    display: none;
+}
+
+@media (max-width: 760px) {
+
+    /* --- menu abre da esquerda para a direita --- */
+    .nav {
+        backdrop-filter: none; /* senão o menu "fixed" fica preso dentro da barra */
+        -webkit-backdrop-filter: none;
+        background: var(--bg);
+    }
+
+        .nav nav {
+            top: 80px;
+            bottom: 0;
+            left: 0;
+            right: auto;
+            width: min(82vw, 320px);
+            max-height: none;
+            padding: 8px 0 24px;
+            overflow-y: auto;
+            border-radius: 0 16px 16px 0;
+            box-shadow: 8px 0 24px rgba(0,0,0,.15);
+            transform: translateX(-105%);
+            visibility: hidden;
+            transition: transform .3s ease, visibility 0s linear .3s;
+            z-index: 40;
+        }
+
+            .nav nav.open {
+                max-height: none;
+                transform: translateX(0);
+                visibility: visible;
+                transition: transform .3s ease, visibility 0s;
+            }
+
+            .nav nav a::after {
+                display: none;
+            }
+
+            .nav nav .ig-ico svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            /* botão AGENDAR visível (texto claro no fundo escuro) */
+            .nav nav a.btn {
+                color: var(--bg);
+                background: var(--dark);
+                justify-content: center;
+                border-bottom: 0;
+            }
+
+    .nav-overlay {
+        display: block;
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(20,15,10,.45);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .3s ease;
+        z-index: 39;
+    }
+
+        .nav-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+    /* botão de menu vira X ao abrir */
+    .nav-burger.open span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+    }
+
+    .nav-burger.open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav-burger.open span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* --- hero: foto inteira (sem zoom, sem corte) e textos embaixo --- */
+    .hero {
+        display: block;
+        min-height: 0;
+        padding: 0;
+        background-image: none !important; /* no celular a foto vem da tag <img> */
+        background-color: var(--dark);
+    }
+
+        .hero::before {
+            display: none;
+        }
+
+    .hero-img {
+        display: block;
+        width: 100%;
+        height: auto; /* proporção original da foto */
+    }
+
+    .hero-side {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 32px 24px 40px;
+        align-items: center;
+        text-align: center;
+        justify-content: flex-start;
+        background: var(--dark);
+    }
+
+        .hero-side > div {
+            width: 100%;
+        }
+
+    .hero-name {
+        font-size: 12px;
+    }
+
+    .hero-title {
+        font-size: clamp(1.8rem, 9vw, 2.6rem);
+        letter-spacing: .12em;
+    }
+
+    .hero-about {
+        font-family: 'Microsoft PhagsPa', Karla, sans-serif;
+        font-size: 16px;
+    }
+
+    .hero-line {
+        margin: 16px auto;
+    }
+
+        .hero-line.line-lg {
+            width: 100%;
+            max-width: 240px;
+        }
+
+    /* Reservar e Instagram, um embaixo do outro */
+    .hero-side .row {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .hero-btn, .hero-ig {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero-btn {
+        background: var(--bg);
+        color: var(--dark);
+        border-color: var(--bg);
+    }
+
+    .hero-ig {
+        background: transparent;
+        color: #fff;
+        border: 1px solid rgba(255,255,255,.5);
+    }
+}
+/* ===== Modal do Instagram ===== */
+.igf-card {
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    border: 0;
+}
+
+.igf-meta {
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.igf-tag {
+    font-style: normal;
+    font-size: 10px;
+    background: var(--soft);
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.igf-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    padding: 16px;
+    background: rgba(0,0,0,.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.igf-modal-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #000;
+}
+
+.igf-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    color: #fff;
+}
+
+    .igf-modal-header a {
+        color: #fff;
+        text-decoration: none;
+    }
+
+.igf-modal-count {
+    margin-left: auto;
+    font-size: 12px;
+    opacity: .6;
+}
+
+.igf-modal-box img, .igf-modal-box video {
+    width: 100%;
+    display: block;
+    background: #000;
+}
+
+.igf-modal-box video {
+    max-height: 70vh;
+}
+
+.igf-modal-cap {
+    margin: 0;
+    padding: 14px 16px;
+    color: #fff;
+    font-size: 14px;
+    white-space: pre-line;
+}
+
+.igf-modal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px 16px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+    .igf-modal-foot .btn {
+        padding: 8px 18px;
+        font-size: 13px;
+    }
+
+.igf-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    z-index: 1001;
+    background: none;
+    border: 0;
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.igf-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1001;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 0;
+    cursor: pointer;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    transition: background .2s;
+}
+
+    .igf-nav:hover {
+        background: rgba(255,255,255,.25);
+    }
+
+.igf-prev {
+    left: 16px;
+}
+
+.igf-next {
+    right: 16px;
+}
+
+@media (max-width: 600px) {
+    .igf-nav {
+        top: auto;
+        bottom: 18px;
+        transform: none;
+    }
+
+    .igf-prev {
+        left: calc(50% - 58px);
+    }
+
+    .igf-next {
+        right: calc(50% - 58px);
     }
 }

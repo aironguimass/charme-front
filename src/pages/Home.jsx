@@ -15,8 +15,13 @@ function InstagramIcon() {
 export default function Home() {
     const [d, setD] = useState(null);
     const [err, setErr] = useState("");
-    const [menuOpen, setMenuOpen] = useState(false);
+    const [menu, setMenu] = useState(false);
 
+    
+    useEffect(() => {
+        document.body.style.overflow = menu ? "hidden" : "";
+        return () => { document.body.style.overflow = ""; };
+    }, [menu]);
     useEffect(() => {
         Promise.all([
             api.get("/info"), api.get("/services"), api.get("/testimonials"),
@@ -37,31 +42,35 @@ export default function Home() {
         <>
             
             <header className="nav">
-                <img src={imgUrl(info.logoUrl)} alt={info.name} height="44" />
-
                 <button
-                    className="nav-burger"
-                    aria-label="Abrir menu"
-                    onClick={() => setMenuOpen((o) => !o)}
+                    className={`nav-burger ${menu ? "open" : ""}`}
+                    onClick={() => setMenu((m) => !m)}
+                    aria-label="Menu"
+                    aria-expanded={menu}
                 >
-                    <span></span><span></span><span></span>
+                    <span /><span /><span />
                 </button>
 
-                <nav className={menuOpen ? "open" : ""}>
-                    <a href="#trabalhos" onClick={() => setMenuOpen(false)}>Nossos Trabalhos</a>
-                    <a href="#servicos" onClick={() => setMenuOpen(false)}>Serviços</a>
-                    <a href="#sobre" onClick={() => setMenuOpen(false)}>Sobre</a>
-                    <a href="#contato" onClick={() => setMenuOpen(false)}>Contato</a>
+                <img src={imgUrl(info.logoUrl)} alt={info.name} height="44" />
+
+                <nav className={menu ? "open" : ""} onClick={() => setMenu(false)}>
+                    <a href="#servicos">Serviços</a>
+                    <a href="#sobre">Sobre</a>
+                    <a href="#trabalhos">Nossos Trabalhos</a>
+                    <a href="#contato">Contato</a>
                     <a href={`https://instagram.com/${info.instagram}`} target="_blank" rel="noreferrer" className="ig-ico" aria-label="Instagram">
                         <InstagramIcon />
                         <span className="ig-text">Instagram</span>
                     </a>
                     <a className="btn sm" href={wa} target="_blank" rel="noreferrer">AGENDAR</a>
                 </nav>
+
+                <div className={`nav-overlay ${menu ? "open" : ""}`} onClick={() => setMenu(false)} />
             </header>
 
             
             <section className="hero" style={{ backgroundImage: `url(${imgUrl(info.heroUrl)})` }}>
+                <img className="hero-img" src={imgUrl(info.heroUrl)} alt={info.name} />
                 <div className="hero-side">
                     <span className="hero-line line-lg"></span>
                     <small className="hero-name">{info.name}</small>
