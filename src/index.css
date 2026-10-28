@@ -1290,3 +1290,85 @@ a.bk-card {
         margin-top: 50px;
     }
 }
+/* ===== Ajustes finais mobile (pedido consolidado) ===== */
+
+html, body {
+    overflow-x: hidden;
+}
+
+@media (max-width: 760px) {
+    /* logo na direita, menu (3 linhas) na esquerda */
+    .nav img {
+        order: 2;
+    }
+
+    .nav-burger {
+        order: 1;
+    }
+
+    /* Hero: imagem em cima ocupando a largura toda, conteúdo embaixo */
+    .hero {
+        flex-direction: column;
+        min-height: auto;
+        padding-top: 90vw;
+        background-position: top center;
+    }
+
+        .hero::before {
+            display: none;
+        }
+
+    .hero-side {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        margin-left: 0;
+        padding: 32px 24px 48px;
+        background: var(--bg);
+        color: var(--dark);
+        align-items: center;
+        text-align: center;
+    }
+
+        .hero-side h1 {
+            color: var(--dark);
+        }
+
+    .hero-line {
+        background: rgba(61,50,41,.3);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-side .row {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+        .hero-side .row .btn {
+            width: 100%;
+            justify-content: center;
+        }
+}
+
+@media (max-width: 900px) {
+    /* Sobre: texto centralizado, círculos empilhados */
+    .ab-story-main {
+        text-align: center;
+    }
+
+    .ab-story-text {
+        text-align: center;
+        margin: 0 auto;
+    }
+
+        .ab-story-text::first-letter {
+            float: none;
+        }
+
+    .ab-story-right {
+        flex-direction: column;
+        align-items: center;
+    }
+}
