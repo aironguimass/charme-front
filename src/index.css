@@ -1355,3 +1355,78 @@ html, body {
         margin-top: 30px;
     }
 }
+/* ===== Refino do menu mobile, ícone, instagram e hero ===== */
+
+.ig-text {
+    display: none;
+}
+
+@media (max-width: 760px) {
+
+    /* botão do menu (3 linhas) com cara melhor */
+    .nav-burger {
+        background: var(--dark);
+        border-radius: 8px;
+        width: 44px;
+        height: 40px;
+        gap: 4px;
+    }
+
+        .nav-burger span {
+            background: #fff;
+            margin: 0 auto;
+            width: 60%;
+        }
+
+    /* lista do menu dropdown, mais bonita */
+    .nav nav {
+        top: 80px;
+        background: #fff;
+        box-shadow: 0 16px 30px rgba(0,0,0,.15);
+        border-radius: 0 0 14px 14px;
+        padding: 8px 0;
+        transition: max-height .35s ease, box-shadow .2s ease;
+    }
+
+        .nav nav a {
+            padding: 16px 24px;
+            font-size: 14px;
+            letter-spacing: .12em;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .nav nav a:last-child {
+                border-bottom: 0;
+            }
+
+            .nav nav a:active {
+                background: var(--soft);
+            }
+
+    .ig-ico {
+        gap: 8px;
+    }
+
+    .ig-text {
+        display: inline;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+
+    .nav nav a.btn {
+        margin: 12px 24px 8px;
+    }
+
+    /* imagem do hero preenchendo, sem faixas em cima/embaixo */
+    .hero {
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding-top: 56vw;
+    }
+}

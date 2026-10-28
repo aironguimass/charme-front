@@ -54,6 +54,7 @@ export default function Home() {
                     <a href="#contato" onClick={() => setMenuOpen(false)}>Contato</a>
                     <a href={`https://instagram.com/${info.instagram}`} target="_blank" rel="noreferrer" className="ig-ico" aria-label="Instagram">
                         <InstagramIcon />
+                        <span className="ig-text">Instagram</span>
                     </a>
                     <a className="btn sm" href={wa} target="_blank" rel="noreferrer">AGENDAR</a>
                 </nav>
