@@ -13,29 +13,37 @@ function InstagramIcon() {
 }
 
 export default function Home() {
+    const [ig, setIg] = useState([]);
     const [d, setD] = useState(null);
     const [err, setErr] = useState("");
     const [menu, setMenu] = useState(false);
 
     
     useEffect(() => {
-        document.body.style.overflow = menu ? "hidden" : "";
-        return () => { document.body.style.overflow = ""; };
-    }, [menu]);
-    useEffect(() => {
+        // Instagram carrega à parte: a página não espera a Meta
+        api.get("/instagram")
+            .then((r) => setIg(Array.isArray(r.data) ? r.data : []))
+            .catch(() => { });
+
         Promise.all([
             api.get("/info"), api.get("/services"), api.get("/testimonials"),
             api.get("/faqs"), api.get("/about-cards"),
-            api.get("/instagram").catch(() => ({ data: [] })), // se falhar, só mostra a chamada
-        ]).then(([i, s, t, f, c, ig]) =>
-            setD({ info: i.data, services: s.data, reviews: t.data, faqs: f.data, cards: c.data, ig: ig.data })
+        ]).then(([i, s, t, f, c]) =>
+            setD({ info: i.data, services: s.data, reviews: t.data, faqs: f.data, cards: c.data })
         ).catch((e) => setErr(e.message));
     }, []);
 
     if (err) return <p style={{ padding: 40 }}>Erro ao carregar: {err}</p>;
-    if (!d) return <p style={{ padding: 40 }}>Carregando...</p>;
+    if (!d) return (
+        <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24, textAlign: "center" }}>
+            <div>
+                <p style={{ fontSize: 20, color: "var(--dark)", margin: 0 }}>Preparando tudo para você…</p>
+                <p style={{ opacity: .7, fontSize: 14 }}>Na primeira visita depois de um tempo pode demorar um pouquinho.</p>
+            </div>
+        </div>
+    );
 
-    const { info, services, reviews, faqs, cards, ig } = d;
+    const { info, services, reviews, faqs, cards } = d;
     const wa = `https://wa.me/${info?.whatsapp}?text=${encodeURIComponent("Olá! Gostaria de agendar um horário.")}`;
 
     return (
