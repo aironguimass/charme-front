@@ -1430,13 +1430,21 @@ a.bk-card {
 @media (max-width: 760px) {
 
     .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
         height: 80px;
         padding: 0 16px;
         overflow: visible;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
         background: var(--bg);
-        position: sticky;
+        z-index: 50;
+    }
+    body {
+        padding-top: 80px;
     }
 
         .nav img {
