@@ -15,6 +15,7 @@ function InstagramIcon() {
 export default function Home() {
     const [d, setD] = useState(null);
     const [err, setErr] = useState("");
+    const [menuOpen, setMenuOpen] = useState(false);
 
     useEffect(() => {
         Promise.all([
@@ -37,11 +38,20 @@ export default function Home() {
             
             <header className="nav">
                 <img src={imgUrl(info.logoUrl)} alt={info.name} height="44" />
-                <nav>
-                    <a href="#trabalhos">Nossos Trabalhos</a>
-                    <a href="#servicos">Serviços</a>
-                    <a href="#sobre">Sobre</a>
-                    <a href="#contato">Contato</a>
+
+                <button
+                    className="nav-burger"
+                    aria-label="Abrir menu"
+                    onClick={() => setMenuOpen((o) => !o)}
+                >
+                    <span></span><span></span><span></span>
+                </button>
+
+                <nav className={menuOpen ? "open" : ""}>
+                    <a href="#trabalhos" onClick={() => setMenuOpen(false)}>Nossos Trabalhos</a>
+                    <a href="#servicos" onClick={() => setMenuOpen(false)}>Serviços</a>
+                    <a href="#sobre" onClick={() => setMenuOpen(false)}>Sobre</a>
+                    <a href="#contato" onClick={() => setMenuOpen(false)}>Contato</a>
                     <a href={`https://instagram.com/${info.instagram}`} target="_blank" rel="noreferrer" className="ig-ico" aria-label="Instagram">
                         <InstagramIcon />
                     </a>
