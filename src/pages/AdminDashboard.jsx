@@ -64,7 +64,7 @@ export default function AdminDashboard() {
                 </div>
             </aside>
 
-            <div>
+            <div className="ad-body">
                 <header className="ad-head">
                     <div className="ad-hl">
                         <h1>Olá, {name}</h1>

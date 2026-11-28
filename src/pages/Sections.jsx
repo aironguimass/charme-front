@@ -190,13 +190,13 @@ export function About({ n, info, faqs, cards = [] }) {
     // Editável no painel:
     const storyTitle =
         info.aboutStoryTitle ||
-        "Um espaço guiado por propósito e pela direção de Deus";
+        "Uma trajetória de dedicação, ensino e cuidado com cada mulher";
 
     const storyText =
         info.aboutStoryText ||
-        `O Sevenella® nasceu em 2018, em Moema, pelas mãos da Érica Aguiar. 
-A ideia inicial era simples: criar um lugar onde a mulher se sentisse cuidada de verdade. 
-Mas desde o começo sabíamos que havia algo maior movendo tudo.`;
+        `Há mais de 30 anos, nossa fundadora Irene Caetano decidiu transformar o cuidado com o cabelo em propósito de vida. O que começou como um sonho simples se tornou uma trajetória sólida, construída com estudo, dedicação e amor pelo que faz.
+
+Com o tempo, entendemos que o nosso trabalho não é apenas sobre cortes e tratamentos. É sobre devolver a cada cliente a confiança de se sentir bem consigo mesma.`;
 
     return (
         <section id="sobre" className="sec">
@@ -205,7 +205,6 @@ Mas desde o começo sabíamos que havia algo maior movendo tudo.`;
                     n={n}
                     label="Sobre"
                     title={`Sobre o ${info.name}, Brasília, DF`}
-                    text="Conheça o que torna o nosso atendimento especial."
                 />
 
                 {/* BLOCO HISTÓRIA: TEXTO ESQUERDA + CÍRCULOS DIREITA */}
