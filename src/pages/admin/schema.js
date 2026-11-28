@@ -16,8 +16,6 @@ export const ABOUT = {
 
 export const INFO = [
     { key: "name", label: "Nome do salão" },
-    { key: "tagline", label: "Frase principal (topo do site)" },
-    { key: "about", label: "Sobre", type: "textarea" },
     { key: "whatsapp", label: "WhatsApp (5511999999999)" },
     { key: "address", label: "Endereço" },
     { key: "openingHours", label: "Horário de funcionamento", type: "textarea" },

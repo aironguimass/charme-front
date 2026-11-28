@@ -12,13 +12,13 @@ function Gauge({ value, max = 5 }) {
     const arc = "M10 64 A54 54 0 0 1 118 64";
     return (
         <svg viewBox="0 0 128 72" width="128" height="72">
-            <path d={arc} fill="none" stroke="#E8E8E8" strokeWidth="12" strokeLinecap="round" />
-            <path d={arc} fill="none" stroke="#299D91" strokeWidth="12" strokeLinecap="round"
+            <path d={arc} fill="none" stroke="#E6DCCB" strokeWidth="12" strokeLinecap="round" />
+            <path d={arc} fill="none" stroke="#3D3229" strokeWidth="12" strokeLinecap="round"
                 pathLength="100" strokeDasharray={`${pct} 100`} />
             <g transform={`rotate(${-90 + pct * 1.8} 64 64)`}>
-                <line x1="64" y1="64" x2="64" y2="26" stroke="#299D91" strokeWidth="3" strokeLinecap="round" />
+                <line x1="64" y1="64" x2="64" y2="26" stroke="#3D3229" strokeWidth="3" strokeLinecap="round" />
             </g>
-            <circle cx="64" cy="64" r="6" fill="#299D91" />
+            <circle cx="64" cy="64" r="6" fill="#3D3229" />
         </svg>
     );
 }
