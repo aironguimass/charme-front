@@ -14,7 +14,7 @@
     --red: #B4432C;
     --green: #4DAF6E;
     --shadow: 0 12px 32px rgba(61,50,41,.08);
-    font-family: Karla, system-ui, sans-serif;
+    font-family: Inter, system-ui, sans-serif;
     color: var(--k);
     background: var(--bg);
 }
@@ -32,9 +32,9 @@
     }
 
     .ad h1, .ad h2, .ad h3 {
-        font-family: "Cormorant Garamond", Georgia, serif;
-        font-weight: 600;
-        letter-spacing: .01em;
+        font-family: Inter, system-ui, sans-serif;
+        font-weight: 700;
+        letter-spacing: 0;
         margin: 0;
     }
 
@@ -62,10 +62,10 @@
 }
 
 .ad-logo {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 600;
-    font-size: 26px;
-    letter-spacing: .06em;
+    font-family: Inter, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: .04em;
     color: #F6F3EE;
     margin-bottom: 40px;
 }
@@ -158,9 +158,9 @@
 }
 
     .ad-hl h1 {
-        font-size: 30px;
-        line-height: 1.1;
-        font-weight: 600;
+        font-size: 24px;
+        line-height: 28px;
+        font-weight: 700;
         color: var(--k);
     }
 
@@ -213,16 +213,17 @@
 }
 
 .ad-h {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 22px;
-    line-height: 1.2;
-    font-weight: 600;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 700;
     color: var(--k);
     margin: 0 0 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    letter-spacing: .01em;
+    letter-spacing: .03em;
+    text-transform: uppercase;
 }
 
 .ad-link {
@@ -232,13 +233,15 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    text-transform: none;
 }
 
 .ad-note {
     font-size: 12px;
     color: var(--g3);
-    font-family: Karla, system-ui, sans-serif;
+    font-family: Inter, system-ui, sans-serif;
     font-weight: 400;
+    text-transform: none;
 }
 
 .ad-card {
@@ -258,7 +261,7 @@
 
 .ad-g2 {
     display: grid;
-    grid-template-columns: minmax(300px,352px) 1fr;
+    grid-template-columns: 1fr minmax(280px,360px);
     gap: 24px;
     align-items: start;
 }
@@ -285,10 +288,10 @@
 }
 
 .ad-big {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 32px;
-    line-height: 1.1;
-    font-weight: 600;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 800;
     color: var(--k);
 }
 
@@ -473,10 +476,10 @@
     }
 
     .ad-dbox b {
-        font-family: "Cormorant Garamond", Georgia, serif;
-        font-size: 24px;
-        font-weight: 600;
-        line-height: 1.1;
+        font-family: Inter, system-ui, sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 32px;
     }
 
 .ad-amount {
@@ -878,8 +881,8 @@
 }
 
     .ad-mh h3 {
-        font-size: 24px;
-        font-weight: 600;
+        font-size: 20px;
+        font-weight: 800;
         color: var(--k);
     }
 
@@ -904,10 +907,10 @@
 }
 
 .ad-login-logo {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 600;
-    font-size: 32px;
-    letter-spacing: .04em;
+    font-family: Inter, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: .08em;
     text-align: center;
     color: var(--k);
 }
@@ -934,6 +937,148 @@
         margin-top: 28px;
     }
 
+/* VISÃO GERAL — CARTÕES E AÇÕES */
+.ad-stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.ad .ad-stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--g5);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+
+    .ad .ad-stat:hover {
+        transform: translateY(-2px);
+        border-color: var(--g4);
+        box-shadow: 0 16px 36px rgba(61,50,41,.12);
+    }
+
+.ad-stat-ic {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--g6);
+    color: var(--p);
+    display: grid;
+    place-items: center;
+    flex: none;
+}
+
+.ad-stat-body {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    min-width: 0;
+}
+
+    .ad-stat-body small {
+        color: var(--g2);
+        font-weight: 500;
+    }
+
+    .ad-stat-body b {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--k);
+    }
+
+    .ad-stat-body em {
+        font-style: normal;
+        font-size: 12px;
+        color: var(--g3);
+    }
+
+.ad-stat-arrow {
+    margin-left: auto;
+    color: var(--g3);
+    flex: none;
+}
+
+.ad-quick {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 20px;
+}
+
+.ad .ad-qitem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid var(--g6);
+    text-align: left;
+    color: var(--g2);
+    width: 100%;
+}
+
+    .ad .ad-qitem:last-child {
+        border-bottom: 0;
+    }
+
+    .ad .ad-qitem:hover {
+        color: var(--p);
+    }
+
+.ad-qic {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--g6);
+    color: var(--p);
+    display: grid;
+    place-items: center;
+    flex: none;
+}
+
+.ad-qitem .ad-rt strong {
+    font-size: 14px;
+}
+
+.ad-qitem .ad-rt span {
+    font-size: 12px;
+}
+
+/* BUSCA NAS LISTAS */
+.ad-listhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+    .ad-listhead .ad-h {
+        margin: 0;
+    }
+
+.ad-listbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+    .ad-listbar .ad-search {
+        padding: 8px 16px;
+    }
+
+    .ad .ad-listbar .ad-search input {
+        width: 200px;
+        text-transform: none;
+    }
+
 /* RESPONSIVO */
 @media (max-width:1180px) {
     .ad-g3 {
@@ -942,6 +1087,10 @@
 
     .ad-g2 {
         grid-template-columns: 1fr;
+    }
+
+    .ad-stats {
+        grid-template-columns: 1fr 1fr;
     }
 }
 
@@ -962,8 +1111,24 @@
         grid-template-columns: 1fr;
     }
 
-    .ad-search {
-        display: none;
+    .ad-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .ad-listhead {
+        align-items: stretch;
+    }
+
+    .ad-listbar {
+        width: 100%;
+    }
+
+    .ad .ad-listbar .ad-search {
+        flex: 1;
+    }
+
+    .ad .ad-listbar .ad-search input {
+        width: 100%;
     }
 
     .ad-check {

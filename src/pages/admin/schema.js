@@ -26,10 +26,6 @@ export const INFO = [
     { key: "googleReviewsUrl", label: "Link das avaliações" },
     { key: "logoUrl", label: "Logo", type: "image" },
     { key: "heroUrl", label: "Foto principal", type: "image" },
-
-    
-    { key: "aboutStoryTitle", label: "Título da história (Sobre)" },
-    { key: "aboutStoryText", label: "Texto principal da história (Sobre)", type: "textarea" },
 ];
 
 export const SERVICE = {

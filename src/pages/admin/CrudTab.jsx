@@ -1,23 +1,29 @@
-import { useEffect, useState } from "react";
-import { Pencil, Trash2, Plus, X, ImageOff } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Pencil, Trash2, Plus, X, ImageOff, Search } from "lucide-react";
 import api, { img } from "../../services/api";
 import Fields from "./Fields";
 
-export default function CrudTab({ cfg, query = "" }) {
+export default function CrudTab({ cfg }) {
     const [list, setList] = useState(null);
     const [form, setForm] = useState(null);
     const [saving, setSaving] = useState(false);
+    const [q, setQ] = useState("");
 
-    const load = () => api.get(cfg.listPath ?? cfg.endpoint).then((r) => setList(r.data));
-    useEffect(() => { load(); }, []);
+    const load = useCallback(() => {
+        api.get(cfg.listPath ?? cfg.endpoint).then((r) => setList(r.data));
+    }, [cfg.endpoint, cfg.listPath]);
+
+    useEffect(() => { load(); }, [load]);
 
     const save = async (e) => {
         e.preventDefault();
         setSaving(true);
         try {
-            form.id
-                ? await api.put(`${cfg.endpoint}/${form.id}`, form)
-                : await api.post(cfg.endpoint, form);
+            if (form.id) {
+                await api.put(`${cfg.endpoint}/${form.id}`, form);
+            } else {
+                await api.post(cfg.endpoint, form);
+            }
             setForm(null);
             load();
         } catch (err) {
@@ -34,14 +40,22 @@ export default function CrudTab({ cfg, query = "" }) {
     };
 
     const rows = (list ?? []).filter((it) =>
-        cfg.row(it).title.toLowerCase().includes(query.toLowerCase())
+        cfg.row(it).title.toLowerCase().includes(q.toLowerCase())
     );
 
     return (
         <>
-            <div className="ad-h">
-                <span>{cfg.title}</span>
-                <button className="ad-btn" onClick={() => setForm(cfg.empty)}><Plus size={16} /> Novo</button>
+            <div className="ad-listhead">
+                <h2 className="ad-h">{cfg.title}</h2>
+                <div className="ad-listbar">
+                    <div className="ad-search">
+                        <input placeholder="Buscar…" value={q} onChange={(e) => setQ(e.target.value)} />
+                        <Search size={18} />
+                    </div>
+                    <button className="ad-btn" onClick={() => setForm(cfg.empty)}>
+                        <Plus size={16} /> Novo
+                    </button>
+                </div>
             </div>
 
             <div className="ad-card">

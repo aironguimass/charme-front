@@ -2,8 +2,8 @@ import "./admin/admin.css";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-    LayoutGrid, Scissors, Star, CircleHelp, Settings,
-    LogOut, Bell, Search, ChevronsRight, Globe, Info,
+    LayoutGrid, Scissors, Settings,
+    LogOut, ChevronsRight, Globe, Info,
 } from "lucide-react";
 import api, { img } from "../services/api";
 import Overview from "./admin/Overview";
@@ -24,13 +24,12 @@ const VIEWS = { services: SERVICE, about: ABOUT, reviews: REVIEW, faqs: FAQ };
 export default function AdminDashboard() {
     const [tab, setTab] = useState("overview");
     const [info, setInfo] = useState(null);
-    const [q, setQ] = useState("");
     const nav = useNavigate();
 
     const loadInfo = () => api.get("/info").then((r) => setInfo(r.data));
     useEffect(() => { loadInfo(); }, []);
 
-    const go = (t) => { setQ(""); setTab(t); };
+    const go = (t) => setTab(t);
     const logout = () => { localStorage.removeItem("token"); nav("/admin/login"); };
 
     const name = info?.name || "Charme";
@@ -71,13 +70,6 @@ export default function AdminDashboard() {
                         <h1>Olá, {name}</h1>
                         <span className="ad-hdate"><ChevronsRight size={24} />{today}</span>
                     </div>
-                    <div className="ad-hr">
-                        <Bell size={24} />
-                        <div className="ad-search">
-                            <input placeholder="Buscar aqui" value={q} onChange={(e) => setQ(e.target.value)} />
-                            <Search size={24} />
-                        </div>
-                    </div>
                 </header>
 
                 <main className="ad-main">
@@ -92,10 +84,10 @@ export default function AdminDashboard() {
                         <>
                             <h2 className="ad-h">Sobre</h2>
                             <AboutStoryTab onSaved={loadInfo} />
-                            <CrudTab key={tab} cfg={VIEWS[tab]} query={q} />
+                            <CrudTab key={tab} cfg={VIEWS[tab]} />
                         </>
                     )}
-                    {tab !== "about" && VIEWS[tab] && <CrudTab key={tab} cfg={VIEWS[tab]} query={q} />}
+                    {tab !== "about" && VIEWS[tab] && <CrudTab key={tab} cfg={VIEWS[tab]} />}
                 </main>
             </div>
         </div>
