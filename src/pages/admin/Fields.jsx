@@ -35,7 +35,7 @@ export function Upload({ value, onChange }) {
 export default function Fields({ fields, value, onChange }) {
     const set = (k, v) => onChange({ ...value, [k]: v });
     return fields.map((f) => (
-        <label key={f.key} className={`ad-field ${f.type === "checkbox" ? "chk" : ""}`}>
+        <label key={f.key} className={`ad-field ${f.type ?? "text"} ${f.type === "checkbox" ? "chk" : ""}`}>
             <span>{f.label}</span>
             {f.type === "textarea" ? (
                 <textarea rows="4" value={value[f.key] ?? ""} onChange={(e) => set(f.key, e.target.value)} />
