@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-    --bg: #F6F3EE;
+    --bg: #F1E9DC;
     --txt: #64594F;
     --dark: #3D3229;
     --soft: #E6DCCB;
@@ -62,7 +62,7 @@ h1, h2, h3 {
     align-items: center;
     height: 110px;
     padding: 0 24px;
-    background: #F6F3EEee;
+    background: #F1E9DCee;
     backdrop-filter: blur(8px);
     overflow: hidden;
 }
@@ -630,7 +630,7 @@ section[id] {
 .igf-panel {
     max-width: 1220px;
     margin: 0 auto;
-    background: var(--soft);
+    background: #fff;
     border-radius: 15px;
     padding: 28px;
     box-shadow: 0 10px 30px rgba(61,50,41,.08);
@@ -946,6 +946,7 @@ section[id] {
 
 .ab-card {
     background: #fff;
+    border: 1px solid var(--soft);
     border-radius: 10px;
     padding: 32px 24px;
     text-align: center;

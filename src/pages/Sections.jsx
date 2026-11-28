@@ -279,7 +279,7 @@ Com o tempo, entendemos que o nosso trabalho não é apenas sobre cortes e trata
 /* ================= RESERVAS ================= */
 export function Booking({ n, info, wa }) {
     return (
-        <section id="contato" className="sec">
+        <section id="contato" className="sec sec-soft">
             <div className="sec-in">
                 <Head
                     n={n}
