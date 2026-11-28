@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5171';
+const API = import.meta.env.PROD
+    ? 'https://api.charmeirene.com.br'
+    : import.meta.env.VITE_API_URL || 'http://localhost:5171';
 
 const api = axios.create({ baseURL: `${API}/api` });
 api.interceptors.request.use((config) => {
