@@ -1090,8 +1090,10 @@
 }
 
 .ad-info-grid {
-    columns: 2;
-    column-gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
 }
 
 .ad-info-card {
@@ -1100,12 +1102,11 @@
     border-radius: 14px;
     box-shadow: var(--shadow);
     padding: 20px 24px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 16px;
-    align-items: start;
-    break-inside: avoid;
-    margin: 0 0 12px;
+    height: 100%;
+    margin: 0;
 }
 
 .ad-info-card h3 {
@@ -1121,7 +1122,7 @@
 
 .ad-info-card .ad-field.image,
 .ad-info-card .ad-field.textarea {
-    grid-column: 1 / -1;
+    width: 100%;
 }
 
 .ad-info-actions {
@@ -1165,7 +1166,7 @@
     }
 
     .ad-info-grid {
-        columns: 1;
+        grid-template-columns: 1fr;
     }
 
     .ad-listhead {

@@ -4,12 +4,10 @@ import Fields from "./Fields";
 import { INFO } from "./schema";
 
 const GROUPS = [
-    { title: "Identidade", keys: ["name"] },
+    { title: "Identidade e imagens", keys: ["name", "logoUrl", "heroUrl"] },
     { title: "Contato", keys: ["whatsapp", "address", "instagram"] },
-    { title: "Horário", keys: ["openingHours"] },
-    { title: "Localização", keys: ["mapsEmbedUrl"] },
+    { title: "Horário e localização", keys: ["openingHours", "mapsEmbedUrl"] },
     { title: "Avaliações no Google", keys: ["googleRating", "googleReviewsCount", "googleReviewsUrl"] },
-    { title: "Imagens", keys: ["logoUrl", "heroUrl"] },
 ];
 
 const FIELD = Object.fromEntries(INFO.map((f) => [f.key, f]));
