@@ -31,21 +31,6 @@ api.interceptors.response.use(
     }
 );
 
-
-
-// Token expirado: volta pro login
-api.interceptors.response.use(
-    (r) => r,
-    (e) => {
-        const p = location.pathname;
-        if (e.response?.status === 401 && p.startsWith('/admin') && !p.includes('login')) {
-            localStorage.removeItem('token');
-            location.href = '/admin/login';
-        }
-        return Promise.reject(e);
-    }
-);
-
 export const imgUrl = (url) => {
     if (!url) return '';
     if (url.startsWith('http')) return url;

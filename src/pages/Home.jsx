@@ -12,9 +12,15 @@ function InstagramIcon() {
     );
 }
 
+const CACHE_KEY = "charme:home:v1";
+
+function lerCache() {
+    try { return JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch { return null; }
+}
+
 export default function Home() {
     const [ig, setIg] = useState([]);
-    const [d, setD] = useState(null);
+    const [d, setD] = useState(lerCache);
     const [err, setErr] = useState("");
     const [menu, setMenu] = useState(false);
 
@@ -25,12 +31,27 @@ export default function Home() {
             .then((r) => setIg(Array.isArray(r.data) ? r.data : []))
             .catch(() => { });
 
-        Promise.all([
+        const paraEstado = (h) => ({
+            info: h.info, services: h.services, reviews: h.testimonials,
+            faqs: h.faqs, cards: h.aboutCards,
+        });
+
+        const cincoRequisicoes = () => Promise.all([
             api.get("/info"), api.get("/services"), api.get("/testimonials"),
             api.get("/faqs"), api.get("/about-cards"),
         ]).then(([i, s, t, f, c]) =>
-            setD({ info: i.data, services: s.data, reviews: t.data, faqs: f.data, cards: c.data })
-        ).catch((e) => setErr(e.message));
+            ({ info: i.data, services: s.data, reviews: t.data, faqs: f.data, cards: c.data })
+        );
+
+        // 1 request só; se o backend ainda não tiver /home, cai nas 5 antigas.
+        api.get("/home")
+            .then((r) => paraEstado(r.data))
+            .catch(cincoRequisicoes)
+            .then((dados) => {
+                setD(dados);
+                try { localStorage.setItem(CACHE_KEY, JSON.stringify(dados)); } catch { }
+            })
+            .catch((e) => { if (!lerCache()) setErr(e.message); });
     }, []);
 
     if (err) return <p style={{ padding: 40 }}>Erro ao carregar: {err}</p>;
